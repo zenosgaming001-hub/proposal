@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Will You Be My GF Daniya? 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffddee 0%, #f9c9d6 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      padding: 20px;
+      margin: 0;
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    /* Floating hearts animation background */
+    .hearts-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart-float {
+      position: absolute;
+      color: rgba(255, 80, 120, 0.25);
+      font-size: 24px;
+      animation: floatHeart 6s infinite ease-in-out;
+      bottom: -50px;
+      user-select: none;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0.7;
+      }
+      50% {
+        transform: translateY(-110vh) rotate(20deg) scale(1.2);
+        opacity: 0.3;
+      }
+      100% {
+        transform: translateY(-200vh) rotate(-10deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      background: rgba(255, 245, 250, 0.85);
+      backdrop-filter: blur(15px);
+      background: #fff0f5;
+      border-radius: 60px 60px 60px 60px;
+      box-shadow: 0 30px 50px rgba(255, 105, 135, 0.4), 0 10px 25px rgba(0,0,0,0.1);
+      padding: 40px 30px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      border: 2px solid rgba(255, 192, 203, 0.7);
+      transition: all 0.4s ease;
+      animation: softGlow 3s infinite alternate;
+    }
+
+    @keyframes softGlow {
+      0% { box-shadow: 0 20px 40px rgba(255, 80, 120, 0.3); }
+      100% { box-shadow: 0 25px 55px rgba(255, 20, 100, 0.55); }
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 9vw, 3.5rem);
+      color: #d42d4a;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 10px rgba(255, 150, 150, 0.7);
+      letter-spacing: 1px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .message {
+      font-size: clamp(1.1rem, 4.5vw, 1.6rem);
+      font-weight: 500;
+      color: #b03052;
+      margin: 20px 0 25px;
+      background: rgba(255, 255, 255, 0.5);
+      padding: 15px 20px;
+      border-radius: 50px;
+      backdrop-filter: blur(5px);
+      transition: all 0.3s;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      margin: 25px 0 15px;
+      position: relative;
+    }
+
+    .btn {
+      border: none;
+      background: #ff8597;
+      color: white;
+      font-weight: 600;
+      font-size: 1.6rem;
+      padding: 16px 38px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 18px rgba(255, 70, 100, 0.5);
+      letter-spacing: 1px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(145deg, #ff6b81, #ff3e5c);
+      border: 1px solid rgba(255,255,255,0.4);
+      transform: scale(1);
+      position: relative;
+    }
+
+    .btn:hover {
+      transform: scale(1.07);
+      box-shadow: 0 12px 25px rgba(220, 20, 60, 0.7);
+    }
+
+    .btn.yes-btn {
+      background: linear-gradient(145deg, #ff4d6d, #d9043e);
+      padding: 18px 42px;
+      font-size: 1.8rem;
+    }
+
+    .btn.no-btn {
+      background: linear-gradient(145deg, #b0b0b0, #7a7a7a);
+      box-shadow: 0 6px 14px rgba(100, 100, 100, 0.5);
+      transition: all 0.08s linear;
+      position: relative;
+    }
+
+    .celebration {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .celebration.active {
+      display: flex;
+    }
+
+    .question-box {
+      display: block;
+    }
+
+    .question-box.hidden {
+      display: none;
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .celebrate-title {
+      font-size: 3rem;
+      color: #c9183c;
+      margin: 10px 0;
+      font-weight: 700;
+    }
+
+    .heart-icon {
+      font-size: 4rem;
+      animation: pop 0.6s infinite alternate;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.2); }
+    }
+
+    .cute-message {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #b03052;
+      background: #ffeef2;
+      padding: 12px 25px;
+      border-radius: 40px;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 30px 20px;
+        border-radius: 45px;
+      }
+      .buttons {
+        gap: 15px;
+      }
+      .btn {
+        padding: 14px 28px;
+        font-size: 1.3rem;
+      }
+      .btn.yes-btn {
+        padding: 15px 32px;
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="heartsContainer"></div>
+
+  <div class="card" id="mainCard">
+    <!-- Question Section -->
+    <div id="questionSection" class="question-box">
+      <h1 id="questionHeading">💘 Will you be my GF Daniya? 💘</h1>
+      <div class="message" id="dynamicMessage">You make my heart skip a beat...</div>
+      <div class="buttons">
+        <button class="btn yes-btn" id="yesButton">Yes 💖</button>
+        <button class="btn no-btn" id="noButton">No 💔</button>
+      </div>
+    </div>
+
+    <!-- Celebration Section -->
+    <div id="celebrationSection" class="celebration">
+      <div class="heart-icon">💖💕💖</div>
+      <h2 class="celebrate-title">From today, you are mine Daniya!</h2>
+      <div class="cute-message">✨ My heart is yours forever ✨</div>
+      <div style="font-size: 2.5rem; margin-top: 10px;">💑💗🌸</div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // DOM elements
+      const questionSection = document.getElementById('questionSection');
+      const celebrationSection = document.getElementById('celebrationSection');
+      const questionHeading = document.getElementById('questionHeading');
+      const dynamicMessage = document.getElementById('dynamicMessage');
+      const yesBtn = document.getElementById('yesButton');
+      const noBtn = document.getElementById('noButton');
+
+      // Questions and messages for each stage
+      const stages = [
+        {
+          question: "💘 Will you be my GF? 💘",
+          message: "You make my heart skip a beat... 💓"
+        },
+        {
+          question: "💔 Think again... you don't wanna be my GF Daniya?",
+          message: "Think again... you don't wanna be my GF? 🥺"
+        },
+        {
+          question: "😍 Think again! I'm much cuter than your crush... would you wanna be my GF?",
+          message: "Think again! I'm much cuter than your crush... would you wanna be my GF? 😘"
+        }
+      ];
+
+      let currentStage = 0; // 0: first, 1: second, 2: third (last)
+
+      // Update UI according to current stage
+      function updateStage(stageIndex) {
+        if (stageIndex >= 0 && stageIndex < stages.length) {
+          currentStage = stageIndex;
+          questionHeading.textContent = stages[stageIndex].question;
+          dynamicMessage.textContent = stages[stageIndex].message;
+        }
+      }
+
+      // Show celebration and hide question
+      function showCelebration() {
+        questionSection.classList.add('hidden');
+        celebrationSection.classList.add('active');
+        resetNoButtonPosition();
+        createExtraHeartsBurst();
+      }
+
+      // Reset to initial state (not used after celebration, but for completeness)
+      function resetToFirstQuestion() {
+        currentStage = 0;
+        updateStage(0);
+        questionSection.classList.remove('hidden');
+        celebrationSection.classList.remove('active');
+        resetNoButtonPosition();
+      }
+
+      // Move the No button to a random position on screen (only used in final stage)
+      function moveNoButtonRandomly() {
+        if (celebrationSection.classList.contains('active')) return;
+
+        const btn = noBtn;
+        const viewWidth = window.innerWidth;
+        const viewHeight = window.innerHeight;
+
+        const btnRect = btn.getBoundingClientRect();
+        const btnWidth = btnRect.width || 120;
+        const btnHeight = btnRect.height || 55;
+
+        const maxLeft = viewWidth - btnWidth - 20;
+        const maxTop = viewHeight - btnHeight - 20;
+        const minLeft = 10;
+        const minTop = 10;
+
+        const randomLeft = Math.floor(Math.random() * (maxLeft - minLeft) + minLeft);
+        const randomTop = Math.floor(Math.random() * (maxTop - minTop) + minTop);
+
+        btn.style.position = 'fixed';
+        btn.style.left = randomLeft + 'px';
+        btn.style.top = randomTop + 'px';
+        btn.style.zIndex = '200';
+        btn.style.transition = 'left 0.05s ease, top 0.05s ease';
+      }
+
+      // Reset No button to normal flow
+      function resetNoButtonPosition() {
+        noBtn.style.position = 'relative';
+        noBtn.style.left = '0px';
+        noBtn.style.top = '0px';
+        noBtn.style.zIndex = '';
+        noBtn.style.transition = '';
+      }
+
+      // Create burst of hearts for celebration
+      function createExtraHeartsBurst() {
+        const heartEmojis = ['💖', '💕', '💗', '✨', '💘', '🌸'];
+        for (let i = 0; i < 14; i++) {
+          setTimeout(() => {
+            const heart = document.createElement('span');
+            heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.style.position = 'fixed';
+            heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+            heart.style.left = Math.random() * 90 + '%';
+            heart.style.top = Math.random() * 80 + '%';
+            heart.style.zIndex = '100';
+            heart.style.pointerEvents = 'none';
+            heart.style.animation = 'floatHeart 2s ease-out forwards';
+            document.body.appendChild(heart);
+            setTimeout(() => {
+              if (heart.parentNode) heart.parentNode.removeChild(heart);
+            }, 2000);
+          }, i * 60);
+        }
+      }
+
+      // ----- Event Listeners -----
+      yesBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (celebrationSection.classList.contains('active')) return;
+        showCelebration();
+      });
+
+      noBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (celebrationSection.classList.contains('active')) return;
+
+        if (currentStage === 0) {
+          // First No -> move to second question, button stays in place
+          updateStage(1);
+          resetNoButtonPosition(); // ensure it's in normal flow
+        } else if (currentStage === 1) {
+          // Second No -> move to third question, button stays in place
+          updateStage(2);
+          resetNoButtonPosition();
+        } else if (currentStage === 2) {
+          // Last question: No button flees, question remains the same
+          moveNoButtonRandomly();
+        }
+      });
+
+      // Make No button flee on hover/touch ONLY in the final stage (stage 2)
+      noBtn.addEventListener('mouseenter', function(e) {
+        if (celebrationSection.classList.contains('active')) return;
+        if (currentStage === 2) {
+          moveNoButtonRandomly();
+        }
+      });
+
+      noBtn.addEventListener('touchstart', function(e) {
+        if (celebrationSection.classList.contains('active')) return;
+        if (currentStage === 2) {
+          moveNoButtonRandomly();
+        }
+      }, {passive: true});
+
+      // Adjust position on window resize if button is fixed (only in stage 2)
+      window.addEventListener('resize', function() {
+        if (!celebrationSection.classList.contains('active') && currentStage === 2 && noBtn.style.position === 'fixed') {
+          moveNoButtonRandomly();
+        }
+      });
+
+      // Create floating background hearts
+      function createFloatingHearts() {
+        const container = document.getElementById('heartsContainer');
+        if (!container) return;
+        const heartSymbols = ['❤️', '💕', '💖', '💗', '💘', '🌸', '✨'];
+        for (let i = 0; i < 18; i++) {
+          const heart = document.createElement('div');
+          heart.className = 'heart-float';
+          heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+          heart.style.left = Math.random() * 100 + '%';
+          heart.style.animationDelay = Math.random() * 5 + 's';
+          heart.style.fontSize = (Math.random() * 28 + 16) + 'px';
+          container.appendChild(heart);
+        }
+      }
+
+      // Initialize everything
+      function init() {
+        createFloatingHearts();
+        updateStage(0);
+        questionSection.classList.remove('hidden');
+        celebrationSection.classList.remove('active');
+        resetNoButtonPosition();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
